@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Colour tokens. A section opts into a theme with data-th="dark" | "gray" (default is light). */
+:root {
+  --paper: 248 245 238;   /* ivory */
+  --ink: 20 33 61;        /* navy */
+  --mute: 94 103 125;
+  --soft: 239 234 224;
+  --line: 20 33 61;
+  --accent: 150 113 56;   /* muted gold */
+  color-scheme: light;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  box-sizing: border-box;
+}
+[data-th='dark'] { --paper: 22 34 60; --ink: 248 245 238; --mute: 168 176 194; --soft: 33 47 78; --line: 248 245 238; --accent: 210 178 122; }
+[data-th='gray'] { --paper: 240 235 225; --ink: 20 33 61; --mute: 94 103 125; --soft: 250 248 243; --line: 20 33 61; }
+[data-th='tint'] { --paper: 234 238 246; --ink: 20 33 61; --mute: 94 103 125; --soft: 246 248 252; --line: 20 33 61; }
+
+/* Hover or focus flips a card to the opposite theme. */
+.inv:hover, .inv:focus-visible { --paper: 22 34 60; --ink: 248 245 238; --mute: 168 176 194; --line: 248 245 238; --accent: 210 178 122; }
+/* A ticked roadmap question becomes a white card. */
+.q[data-on='true'] { --paper: 255 253 249; --ink: 20 33 61; --mute: 94 103 125; --line: 20 33 61; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+body {
+  margin: 0;
+  background: rgb(var(--paper));
+  color: rgb(var(--ink));
+  font-family: Figtree, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+body::before { content: ''; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: rgb(var(--paper)); z-index: 60; }
+::selection { background: rgb(var(--accent) / 0.25); }
+:focus-visible { outline: 2px solid rgb(var(--ink)); outline-offset: 3px; }
+.font-serif { font-weight: 500; }
+.font-display { font-weight: 500; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+/* Orbit ribbons turn slowly on their own axes. */
+@keyframes spin { to { transform: rotate(360deg); } }
+.sp-a, .sp-b, .sp-c, .sp-d { transform-origin: 360px 350px; }
+.sp-a { animation: spin 120s linear infinite; }
+.sp-b { animation: spin 160s linear infinite reverse; }
+.sp-c { animation: spin 200s linear infinite; }
+.sp-d { animation: spin 26s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .sp-a, .sp-b, .sp-c, .sp-d { animation: none; }
+}
